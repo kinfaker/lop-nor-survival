@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>穿越罗布泊</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="app">
+      <main class="screen screen-home is-active" id="home-screen" aria-labelledby="game-title">
+        <section class="home-panel">
+          <p class="archive-mark">FICTIONAL FIELD FILE / NO REAL ROUTE</p>
+          <h1 id="game-title">穿越罗布泊</h1>
+          <p class="subtitle">一个关于方向、水、幻觉与延迟判决的文字生存游戏</p>
+          <p class="fiction-note">
+            本作是虚构文字游戏，不提供真实穿越路线、坐标、导航或野外求生建议。
+          </p>
+          <div class="home-actions">
+            <button class="primary-button" id="start-button" type="button">开始游戏</button>
+            <button class="ghost-button" data-help-open type="button">游戏帮助</button>
+          </div>
+          <div class="storage-card" id="storage-summary" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <main class="screen screen-game" id="game-screen" aria-labelledby="scene-title">
+        <header class="status-deck" aria-label="探险状态">
+          <div class="turn-card">
+            <span class="micro-label">Day / 回合</span>
+            <strong id="turn-label">Day 1 / 回合 1</strong>
+            <span id="progress-label">进度 0%</span>
+          </div>
+          <div class="tag-card">
+            <span class="micro-label">地形 / 天气</span>
+            <strong id="terrain-label">盐壳荒原</strong>
+            <span id="weather-label">干热</span>
+          </div>
+          <div class="stat-grid" id="stat-grid"></div>
+        </header>
+
+        <section class="warning-strip" id="warning-strip" aria-live="polite"></section>
+
+        <section class="scene-panel" aria-live="polite" aria-atomic="false">
+          <div class="scene-kicker" id="scene-kicker">档案开启</div>
+          <h2 id="scene-title">无人区把声音压低</h2>
+          <p id="scene-text"></p>
+          <p class="outcome-text" id="outcome-text"></p>
+          <p class="hint-text" id="hint-text"></p>
+        </section>
+
+        <section class="action-panel" aria-label="可选行动">
+          <div class="action-heading">
+            <h2>选择行动</h2>
+            <button class="icon-button" data-help-open type="button" aria-label="打开游戏帮助">?</button>
+          </div>
+          <div class="action-list" id="action-list"></div>
+        </section>
+      </main>
+
+      <main class="screen screen-ending" id="ending-screen" aria-labelledby="ending-title">
+        <section class="ending-panel">
+          <p class="archive-mark">FINAL FILE / DELAYED VERDICT</p>
+          <h1 id="ending-title"></h1>
+          <p class="ending-description" id="ending-description"></p>
+          <div class="final-stats" id="final-stats"></div>
+          <section class="review-panel">
+            <h2>行动记录复盘</h2>
+            <div class="review-list" id="review-list"></div>
+          </section>
+          <div class="ending-actions">
+            <button class="primary-button" id="restart-button" type="button">再来一局</button>
+            <button class="ghost-button" id="home-button" type="button">返回首页</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+      <div class="dialog-body">
+        <div class="dialog-header">
+          <h2 id="help-title">游戏帮助</h2>
+          <button class="icon-button" id="help-close" type="button" aria-label="关闭游戏帮助">×</button>
+        </div>
+        <div class="help-content">
+          <h3>目标</h3>
+          <p>在 18 回合内让进度达到 100，并保持水分、体力、精神大于 0，最终隐藏风险没有爆发为致命结算。</p>
+          <h3>失败</h3>
+          <p>水分归零会脱水失败；体力归零会无法继续移动；精神归零会判断崩溃；方位感归零会彻底迷失。</p>
+          <h3>隐藏风险</h3>
+          <p>迷失、热伤、盐壳陷落、海市蜃楼等风险不会完整显示，只会通过警告、叙事和异常状态暗示。</p>
+          <h3>延迟判定</h3>
+          <p>有些选择的危险不会当回合揭晓，可能在后续行进、扎营、检查记录或结算时才被翻出来。</p>
+          <h3>重要声明</h3>
+          <p>本作不是现实求生指南，不提供真实穿越路线、坐标、导航或野外行动建议。所有地形、事件和记录均为虚构。</p>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="game.js" defer></script>
+  </body>
+</html>
